@@ -21,7 +21,6 @@ class Day01 {
     return containerIdsOccurences.entrySet().stream()
             .sorted(Map.Entry.comparingByValue(sorter))
             .limit(maxItems)
-            .peek(System.out::println)
             .mapToLong(Map.Entry::getKey)
             .reduce(longBinaryOperator)
             .orElse(0L);

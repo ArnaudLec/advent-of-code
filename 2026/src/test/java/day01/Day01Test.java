@@ -6,6 +6,7 @@ import utils.TestUtils;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Comparator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -40,7 +41,7 @@ class Day01Test {
   class Part1 {
 
     @Test
-    void example() throws Exception {
+    void example() {
       assertEquals(186276, Day01.calc(EXAMPLE, (a, b) -> b - a, 3, Math::multiplyExact));
     }
 
@@ -56,15 +57,15 @@ class Day01Test {
   class Part2 {
 
     @Test
-    void example() throws Exception {
-      assertEquals(0, EXAMPLE);
+    void example() {
+      assertEquals(193050, Day01.calc(EXAMPLE, Comparator.comparingInt(i -> i), 3, Math::multiplyExact));
     }
 
     @Test
     void inputFile() throws Exception {
       String file = Files.readString(INPUT_FILE_PATH);
 
-      System.out.println();
+      System.out.println(Day01.calc(file, Comparator.comparingInt(i -> i), 3, Math::multiplyExact));
     }
   }
 
