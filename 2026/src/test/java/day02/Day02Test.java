@@ -1,6 +1,6 @@
 package day02;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,19 +42,23 @@ class Day02Test
   @Nested
   class Part2
   {
-
-    @Test
-    void example()
+    @ParameterizedTest
+    @CsvSource("""
+        32, rybryb
+        33, vrvbvg
+        55, groovyyoyo
+        103, roygbvroygbvroygbv
+        """)
+    void example(int expected, String program)
     {
-      assertEquals(0, "");
+      assertEquals(expected, Day02.part2(program));
     }
 
     @Test
     void inputFile() throws Exception
     {
-      String file = Files.readString(INPUT_FILE_PATH);
-
-      System.out.println();
+      String file = Files.readString(INPUT_FILE_PATH).trim();
+      System.out.println(Day02.part2(file));
     }
   }
 
