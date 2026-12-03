@@ -1,9 +1,9 @@
 package day${day};
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.nio.file.Files;
-import java.nio.file.Path;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -11,7 +11,15 @@ import org.junit.jupiter.api.Test;
 import utils.TestUtils;
 
 class Day${day}Test {
-	private static final Path INPUT_FILE_PATH = TestUtils.getInputFile("day${day}-input.txt");
+	private static final String INPUT;
+	
+	static {
+	  try {
+	    INPUT = Files.readString(TestUtils.getInputFile("day${day}-input.txt")).trim();
+	  } catch (Exception e) {
+	    throw new RuntimeException(e);
+    }
+	}
 
 	private static final String EXAMPLE = """
 						""";
@@ -20,15 +28,13 @@ class Day${day}Test {
 	class Part1 {
 
 		@Test
-		void example() throws Exception {
-			assertEquals(0, EXAMPLE);
+		void example() {
+			assertEquals(0, Day${day}.part1(EXAMPLE));
 		}
 
 		@Test
-		void inputFile() throws Exception {
-			String file = Files.readString(INPUT_FILE_PATH);
-			
-			System.out.println();
+		void inputFile() {
+			System.out.println(assertDoesNotThrow(() -> Day${day}.part1(INPUT)));
 		}
 	}
 
@@ -36,15 +42,13 @@ class Day${day}Test {
 	class Part2 {
 
 		@Test
-		void example() throws Exception {
-			assertEquals(0, EXAMPLE);
+		void example() {
+			assertEquals(0, Day${day}.part2(EXAMPLE));
 		}
 
 		@Test
-		void inputFile() throws Exception {
-			String file = Files.readString(INPUT_FILE_PATH);
-			
-			System.out.println();
+		void inputFile() {
+      System.out.println(assertDoesNotThrow(() -> Day${day}.part2(INPUT)));
 		}
 	}
 
